@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef6fc">
+  <title>My ToDo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-theme="sky">
+  <main class="app">
+    <header class="app-header">
+      <button id="theme-open" class="icon-button settings-button" type="button"
+        aria-label="デザイン設定を開く" title="デザイン設定">
+        <span aria-hidden="true">⚙</span>
+      </button>
+      <img class="app-icon" src="image/todo.svg" alt="">
+      <div class="brand-copy">
+        <p class="eyebrow">MY DAILY PLANNER</p>
+        <h1>My ToDo</h1>
+      </div>
+    </header>
+
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div>
+        <p class="eyebrow">PLAN YOUR DAY</p>
+        <h2 id="welcome-title">今日も一歩ずつ。</h2>
+        <p class="welcome-description">やることを整理して、自分のペースで進めよう。</p>
+      </div>
+      <div class="welcome-mark" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="summary" aria-label="ToDoの状況">
+      <article class="summary-card summary-all">
+        <span class="summary-label">すべて</span>
+        <strong id="total-count">0</strong>
+        <span class="summary-unit">件</span>
+      </article>
+      <article class="summary-card summary-active">
+        <span class="summary-label">未完了</span>
+        <strong id="active-count">0</strong>
+        <span class="summary-unit">件</span>
+      </article>
+      <article class="summary-card summary-done">
+        <span class="summary-label">完了</span>
+        <strong id="completed-count">0</strong>
+        <span class="summary-unit">件</span>
+      </article>
+    </section>
+
+    <section class="panel add-panel" aria-labelledby="add-heading">
+      <div class="section-title">
+        <span class="section-number">01</span>
+        <div>
+          <h2 id="add-heading">ToDoを追加</h2>
+          <p>やること・カテゴリー・締め切りを入力してください。</p>
+        </div>
+      </div>
+      <form id="todo-form" class="todo-form">
+        <label for="todo-input">やること</label>
+        <input id="todo-input" type="text" maxlength="100"
+          placeholder="例：数学の課題を終わらせる" required>
+        <div class="form-fields">
+          <div class="field-group">
+            <label for="todo-category">カテゴリー</label>
+            <select id="todo-category">
+              <option value="勉強">📚 勉強</option>
+              <option value="学校">🏫 学校</option>
+              <option value="プライベート">🌷 プライベート</option>
+              <option value="その他">✧ その他</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="todo-date">締め切り日</label>
+            <input id="todo-date" type="date">
+          </div>
+        </div>
+        <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> 追加する</button>
+      </form>
+    </section>
+
+    <section class="panel list-panel" aria-labelledby="list-heading">
+      <div class="section-title list-title">
+        <span class="section-number">02</span>
+        <div>
+          <h2 id="list-heading">ToDo一覧</h2>
+          <p>カテゴリーや締め切りで表示を切り替えられます。</p>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <h3>カテゴリー</h3>
+        <div id="category-tabs" class="tabs category-tabs" role="group" aria-label="カテゴリーで絞り込む">
+          <button class="tab active" type="button" data-category="すべて" aria-pressed="true">すべて</button>
+          <button class="tab" type="button" data-category="勉強" aria-pressed="false">📚 勉強</button>
+          <button class="tab" type="button" data-category="学校" aria-pressed="false">🏫 学校</button>
+          <button class="tab" type="button" data-category="プライベート" aria-pressed="false">🌷 プライベート</button>
+          <button class="tab" type="button" data-category="その他" aria-pressed="false">その他</button>
+        </div>
+      </div>
+
+      <div class="filter-block deadline-filter">
+        <h3>締め切り</h3>
+        <div id="deadline-tabs" class="tabs deadline-tabs" role="group" aria-label="締め切りで絞り込む">
+          <button class="tab active" type="button" data-deadline="すべて" aria-pressed="true">すべて</button>
+          <button class="tab" type="button" data-deadline="today" aria-pressed="false">今日</button>
+          <button class="tab" type="button" data-deadline="upcoming" aria-pressed="false">これから</button>
+          <button class="tab" type="button" data-deadline="overdue" aria-pressed="false">期限切れ</button>
+          <button class="tab" type="button" data-deadline="none" aria-pressed="false">期限なし</button>
+        </div>
+      </div>
+
+      <div class="list-toolbar">
+        <p id="result-label" class="result-label">すべてのToDo <span>0件</span></p>
+        <label class="sort-control" for="todo-sort">並び順
+          <select id="todo-sort">
+            <option value="date">締め切りが近い順</option>
+            <option value="newest">追加した順</option>
+          </select>
+        </label>
+      </div>
+
+      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+      <div id="empty-message" class="empty-message">
+        <span class="empty-icon" aria-hidden="true">✧</span>
+        <strong>ToDoはありません。</strong>
+        <p>新しいToDoを追加するか、別のタブを選択してください。</p>
+      </div>
+    </section>
+
+    <footer>データはこのブラウザに保存されます。</footer>
+  </main>
+
+  <dialog id="theme-dialog" class="theme-dialog" aria-labelledby="theme-heading">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">PERSONALIZE</p>
+        <h2 id="theme-heading">デザイン設定</h2>
+        <p>好きなカラーを選んで、自分らしくカスタマイズ。</p>
+      </div>
+      <button id="theme-close" class="icon-button close-button" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="theme-options">
+      <button class="theme-option" type="button" data-theme-choice="sky" aria-pressed="false">
+        <span class="theme-swatch swatch-sky"><i></i><i></i><i></i></span>
+        <span class="theme-option-copy"><strong>① スカイブルー</strong><small>清潔感・すっきり</small></span>
+        <span class="theme-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="theme-option" type="button" data-theme-choice="lavender" aria-pressed="false">
+        <span class="theme-swatch swatch-lavender"><i></i><i></i><i></i></span>
+        <span class="theme-option-copy"><strong>② ラベンダー</strong><small>上品・落ち着き</small></span>
+        <span class="theme-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="theme-option" type="button" data-theme-choice="peach" aria-pressed="false">
+        <span class="theme-swatch swatch-peach"><i></i><i></i><i></i></span>
+        <span class="theme-option-copy"><strong>③ ピーチ</strong><small>温かい・親しみやすい</small></span>
+        <span class="theme-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="theme-option" type="button" data-theme-choice="sage" aria-pressed="false">
+        <span class="theme-swatch swatch-sage"><i></i><i></i><i></i></span>
+        <span class="theme-option-copy"><strong>④ セージグリーン</strong><small>自然・穏やか</small></span>
+        <span class="theme-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="theme-option" type="button" data-theme-choice="mix" aria-pressed="false">
+        <span class="theme-swatch swatch-mix"><i></i><i></i><i></i></span>
+        <span class="theme-option-copy"><strong>⑤ ミックスパステル</strong><small>明るい・カラフル</small></span>
+        <span class="theme-check" aria-hidden="true">✓</span>
+      </button>
+    </div>
+    <p class="dialog-note">選んだデザインは、このブラウザに保存されます。</p>
+  </dialog>
+</body>
+</html>

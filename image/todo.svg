@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ToDoノート">
+  <rect x="13" y="7" width="42" height="52" rx="9" fill="#dceefa"/>
+  <rect x="18" y="12" width="34" height="42" rx="5" fill="#ffffff"/>
+  <path d="M25 24h19M25 33h19M25 42h12" stroke="#579bc9" stroke-width="3" stroke-linecap="round"/>
+  <path d="M9 17h7M9 28h7M9 39h7" stroke="#f0b8a9" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="45" cy="45" r="9" fill="#f0b8a9"/>
+  <path d="m41 45 3 3 5-6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
