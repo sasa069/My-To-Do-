@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ja">
 <head>
@@ -10,12 +11,20 @@
 </head>
 <body data-theme="sky">
   <main class="app">
+
     <header class="app-header">
-      <button id="theme-open" class="icon-button settings-button" type="button"
-        aria-label="デザイン設定を開く" title="デザイン設定">
+      <button id="theme-open" class="icon-button settings-button"
+        type="button" aria-label="デザイン設定を開く" title="デザイン設定">
         <span aria-hidden="true">⚙</span>
       </button>
+
+      <button id="timer-open" class="icon-button timer-open-button"
+        type="button" aria-label="タイマーを開く" title="タイマー・ストップウォッチ">
+        <span aria-hidden="true">◷</span>
+      </button>
+
       <img class="app-icon" src="image/todo.svg" alt="">
+
       <div class="brand-copy">
         <p class="eyebrow">MY DAILY PLANNER</p>
         <h1>My ToDo</h1>
@@ -26,7 +35,9 @@
       <div>
         <p class="eyebrow">PLAN YOUR DAY</p>
         <h2 id="welcome-title">今日も一歩ずつ。</h2>
-        <p class="welcome-description">やることを整理して、自分のペースで進めよう。</p>
+        <p class="welcome-description">
+          やることを整理して、自分のペースで進めよう。
+        </p>
       </div>
       <div class="welcome-mark" aria-hidden="true">✦</div>
     </section>
@@ -49,6 +60,7 @@
       </article>
     </section>
 
+    <!-- 通常ToDo追加 -->
     <section class="panel add-panel" aria-labelledby="add-heading">
       <div class="section-title">
         <span class="section-number">01</span>
@@ -57,10 +69,12 @@
           <p>やること・カテゴリー・締め切りを入力してください。</p>
         </div>
       </div>
+
       <form id="todo-form" class="todo-form">
         <label for="todo-input">やること</label>
         <input id="todo-input" type="text" maxlength="100"
           placeholder="例：数学の課題を終わらせる" required>
+
         <div class="form-fields">
           <div class="field-group">
             <label for="todo-category">カテゴリー</label>
@@ -76,10 +90,42 @@
             <input id="todo-date" type="date">
           </div>
         </div>
-        <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> 追加する</button>
+
+        <button class="primary-button" type="submit">
+          <span aria-hidden="true">＋</span> 追加する
+        </button>
       </form>
     </section>
 
+    <!-- メイン表示切り替え -->
+    <nav class="view-switcher" aria-label="表示モード">
+      <button type="button" class="view-switch active"
+        data-main-view="both" aria-pressed="true">
+        <span aria-hidden="true">▦</span>
+        両方表示
+      </button>
+
+      <button type="button" class="view-switch"
+        data-main-view="calendar" aria-pressed="false">
+        <span aria-hidden="true">▦</span>
+        カレンダー
+      </button>
+
+      <button type="button" class="view-switch"
+        data-main-view="list" aria-pressed="false">
+        <span aria-hidden="true">☷</span>
+        ToDo一覧
+      </button>
+
+      <!-- 今日だけリスト専用タブ -->
+      <button type="button" class="view-switch daily-view-switch"
+        data-main-view="daily" aria-pressed="false">
+        <span aria-hidden="true">✧</span>
+        今日だけ
+      </button>
+    </nav>
+
+    <!-- 通常ToDo一覧 -->
     <section class="panel list-panel" aria-labelledby="list-heading">
       <div class="section-title list-title">
         <span class="section-number">02</span>
@@ -91,29 +137,44 @@
 
       <div class="filter-block">
         <h3>カテゴリー</h3>
-        <div id="category-tabs" class="tabs category-tabs" role="group" aria-label="カテゴリーで絞り込む">
-          <button class="tab active" type="button" data-category="すべて" aria-pressed="true">すべて</button>
-          <button class="tab" type="button" data-category="勉強" aria-pressed="false">📚 勉強</button>
-          <button class="tab" type="button" data-category="学校" aria-pressed="false">🏫 学校</button>
-          <button class="tab" type="button" data-category="プライベート" aria-pressed="false">🌷 プライベート</button>
-          <button class="tab" type="button" data-category="その他" aria-pressed="false">その他</button>
+        <div id="category-tabs" class="tabs category-tabs"
+          role="group" aria-label="カテゴリーで絞り込む">
+          <button class="tab active" type="button"
+            data-category="すべて" aria-pressed="true">すべて</button>
+          <button class="tab" type="button"
+            data-category="勉強" aria-pressed="false">📚 勉強</button>
+          <button class="tab" type="button"
+            data-category="学校" aria-pressed="false">🏫 学校</button>
+          <button class="tab" type="button"
+            data-category="プライベート" aria-pressed="false">🌷 プライベート</button>
+          <button class="tab" type="button"
+            data-category="その他" aria-pressed="false">その他</button>
         </div>
       </div>
 
       <div class="filter-block deadline-filter">
         <h3>締め切り</h3>
-        <div id="deadline-tabs" class="tabs deadline-tabs" role="group" aria-label="締め切りで絞り込む">
-          <button class="tab active" type="button" data-deadline="すべて" aria-pressed="true">すべて</button>
-          <button class="tab" type="button" data-deadline="today" aria-pressed="false">今日</button>
-          <button class="tab" type="button" data-deadline="upcoming" aria-pressed="false">これから</button>
-          <button class="tab" type="button" data-deadline="overdue" aria-pressed="false">期限切れ</button>
-          <button class="tab" type="button" data-deadline="none" aria-pressed="false">期限なし</button>
+        <div id="deadline-tabs" class="tabs deadline-tabs"
+          role="group" aria-label="締め切りで絞り込む">
+          <button class="tab active" type="button"
+            data-deadline="すべて" aria-pressed="true">すべて</button>
+          <button class="tab" type="button"
+            data-deadline="today" aria-pressed="false">今日</button>
+          <button class="tab" type="button"
+            data-deadline="upcoming" aria-pressed="false">これから</button>
+          <button class="tab" type="button"
+            data-deadline="overdue" aria-pressed="false">期限切れ</button>
+          <button class="tab" type="button"
+            data-deadline="none" aria-pressed="false">期限なし</button>
         </div>
       </div>
 
       <div class="list-toolbar">
-        <p id="result-label" class="result-label">すべてのToDo <span>0件</span></p>
-        <label class="sort-control" for="todo-sort">並び順
+        <p id="result-label" class="result-label">
+          すべてのToDo <span>0件</span>
+        </p>
+        <label class="sort-control" for="todo-sort">
+          並び順
           <select id="todo-sort">
             <option value="date">締め切りが近い順</option>
             <option value="newest">追加した順</option>
@@ -122,6 +183,7 @@
       </div>
 
       <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
       <div id="empty-message" class="empty-message">
         <span class="empty-icon" aria-hidden="true">✧</span>
         <strong>ToDoはありません。</strong>
@@ -129,131 +191,446 @@
       </div>
     </section>
 
-<section class="panel calendar-panel" aria-labelledby="calendar-heading">
-  <div class="section-title">
-    <span class="section-number">03</span>
-    <div>
-      <h2 id="calendar-heading">カレンダー</h2>
-      <p>予定とToDoを日付ごとに確認できます。</p>
-    </div>
-  </div>
-
-  <div class="calendar-toolbar">
-    <div class="calendar-view-tabs">
-      <button type="button" class="tab active" data-view="month">月表示</button>
-      <button type="button" class="tab" data-view="week">週表示</button>
-    </div>
-    <div class="calendar-navigation">
-      <button type="button" id="calendar-prev" aria-label="前へ">‹</button>
-      <strong id="calendar-title"></strong>
-      <button type="button" id="calendar-next" aria-label="次へ">›</button>
-      <button type="button" id="calendar-today">今日</button>
-    </div>
-  </div>
-
-  <div class="calendar-weekdays">
-    <span>日</span><span>月</span><span>火</span>
-    <span>水</span><span>木</span><span>金</span><span>土</span>
-  </div>
-
-  <div id="calendar-grid" class="calendar-grid"></div>
-
-  <div class="calendar-selection">
-    <div class="calendar-selection-heading">
-      <div>
-        <p class="eyebrow">SELECTED DATE</p>
-        <h3 id="selected-date-title">日付を選択してください</h3>
+    <!-- カレンダー -->
+    <section class="panel calendar-panel" aria-labelledby="calendar-heading">
+      <div class="section-title">
+        <span class="section-number">03</span>
+        <div>
+          <h2 id="calendar-heading">カレンダー</h2>
+          <p>予定とToDoを日付ごとに確認できます。</p>
+        </div>
       </div>
-      <button type="button" id="calendar-add-button" class="primary-button">
-        ＋ この日に追加
-      </button>
-    </div>
-    <ul id="calendar-day-list" class="calendar-day-list"></ul>
-    <p id="calendar-empty" class="calendar-empty">
-      この日の予定はありません。
-    </p>
-  </div>
-</section>
 
-<dialog id="calendar-dialog" class="theme-dialog calendar-dialog">
-  <div class="dialog-header">
-    <div>
-      <p class="eyebrow">NEW SCHEDULE</p>
-      <h2>予定を追加</h2>
-      <p>選択した日付に予定を登録します。</p>
-    </div>
-    <button type="button" id="calendar-dialog-close"
-      class="icon-button close-button" aria-label="閉じる">×</button>
-  </div>
+      <div class="calendar-toolbar">
+        <div class="calendar-view-tabs">
+          <button type="button" class="tab active"
+            data-view="month" aria-pressed="true">月表示</button>
+          <button type="button" class="tab"
+            data-view="week" aria-pressed="false">週表示</button>
+        </div>
 
-  <form id="calendar-form" class="todo-form">
-    <label for="calendar-input">予定・ToDo</label>
-    <input id="calendar-input" type="text"
-      maxlength="100" placeholder="例：英語の小テスト" required>
-
-    <div class="form-fields">
-      <div class="field-group">
-        <label for="calendar-category">カテゴリー</label>
-        <select id="calendar-category">
-          <option value="勉強">📚 勉強</option>
-          <option value="学校">🏫 学校</option>
-          <option value="プライベート">🌷 プライベート</option>
-          <option value="その他">✧ その他</option>
-        </select>
+        <div class="calendar-navigation">
+          <button type="button" id="calendar-prev"
+            aria-label="前へ">‹</button>
+          <strong id="calendar-title"></strong>
+          <button type="button" id="calendar-next"
+            aria-label="次へ">›</button>
+          <button type="button" id="calendar-today">今日</button>
+        </div>
       </div>
-      <div class="field-group">
-        <label for="calendar-date">日付</label>
-        <input id="calendar-date" type="date" required>
+
+      <div class="calendar-weekdays">
+        <span>日</span><span>月</span><span>火</span>
+        <span>水</span><span>木</span><span>金</span><span>土</span>
       </div>
-    </div>
 
-    <button type="submit" class="primary-button">
-      予定を追加する
-    </button>
-  </form>
-</dialog>
+      <div id="calendar-grid" class="calendar-grid"></div>
 
+      <div class="calendar-selection">
+        <div class="calendar-selection-heading">
+          <div>
+            <p class="eyebrow">SELECTED DATE</p>
+            <h3 id="selected-date-title">日付を選択してください</h3>
+          </div>
+          <button type="button" id="calendar-add-button"
+            class="primary-button">＋ この日に追加</button>
+        </div>
+
+        <ul id="calendar-day-list" class="calendar-day-list"></ul>
+        <p id="calendar-empty" class="calendar-empty">
+          この日の予定はありません。
+        </p>
+      </div>
+    </section>
+
+    <!-- 今日だけのやることリスト -->
+    <section class="panel daily-panel" id="daily-panel"
+      aria-labelledby="daily-heading" hidden>
+
+      <div class="section-title">
+        <span class="section-number">04</span>
+        <div>
+          <h2 id="daily-heading">今日だけのやること</h2>
+          <p>今日やることだけを、シンプルに整理しよう。</p>
+        </div>
+      </div>
+
+      <!-- 日付と履歴の移動 -->
+      <div class="daily-date-navigation">
+        <button type="button" id="daily-prev-day"
+          class="daily-date-button" aria-label="前の日">
+          ‹
+        </button>
+
+        <div class="daily-date-heading">
+          <p class="eyebrow" id="daily-date-label">TODAY'S TASKS</p>
+          <h3 id="daily-date-title">今日のやること</h3>
+          <p id="daily-date-subtitle" class="daily-date-subtitle"></p>
+        </div>
+
+        <button type="button" id="daily-next-day"
+          class="daily-date-button" aria-label="次の日">
+          ›
+        </button>
+      </div>
+
+      <div class="daily-today-action">
+        <button type="button" id="daily-back-today"
+          class="daily-back-today" hidden>
+          今日に戻る
+        </button>
+      </div>
+
+      <!-- 進捗表示 -->
+      <div class="daily-progress-area">
+        <div class="daily-progress-heading">
+          <span>今日の進捗</span>
+          <strong id="daily-progress-text">0 / 0 完了</strong>
+        </div>
+
+        <div class="daily-progress-track"
+          id="daily-progress-track"
+          role="progressbar"
+          aria-label="今日のタスクの完了率"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0">
+          <div class="daily-progress-bar"
+            id="daily-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- 今日だけのタスク追加 -->
+      <div class="daily-add-area" id="daily-add-area">
+        <h3>今日やることを追加</h3>
+
+        <form id="daily-form" class="daily-form">
+          <label for="daily-input">やること</label>
+
+          <div class="daily-input-row">
+            <input id="daily-input" type="text"
+              maxlength="100"
+              placeholder="例：英単語を20個覚える"
+              required>
+
+            <button type="submit" id="daily-add-button"
+              class="primary-button">
+              ＋ 追加
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 今日だけのタスクリスト -->
+      <div class="daily-list-area">
+        <div class="daily-list-heading">
+          <h3>やることリスト</h3>
+          <span id="daily-task-count">0件</span>
+        </div>
+
+        <ul id="daily-list" class="daily-list"
+          aria-live="polite"></ul>
+
+        <div id="daily-empty-message" class="daily-empty-message">
+          <span aria-hidden="true">✧</span>
+          <strong>まだタスクはありません。</strong>
+          <p>今日やることを追加してみましょう。</p>
+        </div>
+      </div>
+
+      <!-- 履歴の説明 -->
+      <div class="daily-history-note">
+        <span aria-hidden="true">↻</span>
+        <p>
+          未完了のタスクは翌日に引き継がれます。
+          完了したタスクは、その日の履歴に残ります。
+        </p>
+      </div>
+
+    </section>
 
     <footer>データはこのブラウザに保存されます。</footer>
   </main>
 
-  <dialog id="theme-dialog" class="theme-dialog" aria-labelledby="theme-heading">
+  <!-- タイマー・ストップウォッチ -->
+  <aside id="timer-widget" class="timer-widget" hidden
+    aria-label="タイマーとストップウォッチ">
+
+    <div id="timer-panel" class="timer-panel">
+      <div class="timer-header" id="timer-drag-handle">
+        <div class="timer-heading">
+          <span class="timer-heading-icon">◷</span>
+          <span>FOCUS TIME</span>
+        </div>
+        <div class="timer-header-actions">
+          <button type="button" id="timer-collapse"
+            class="timer-header-button" aria-label="小さくする"
+            title="小さくする">−</button>
+          <button type="button" id="timer-close"
+            class="timer-header-button" aria-label="閉じる"
+            title="閉じる">×</button>
+        </div>
+      </div>
+
+      <div class="timer-tabs">
+        <button type="button" class="timer-tab active"
+          data-timer-tab="timer" aria-pressed="true">
+          タイマー
+        </button>
+        <button type="button" class="timer-tab"
+          data-timer-tab="stopwatch" aria-pressed="false">
+          ストップウォッチ
+        </button>
+      </div>
+
+      <!-- タイマー -->
+      <section id="timer-view" class="timer-view">
+        <div class="timer-clock-area">
+          <svg class="timer-flower" viewBox="0 0 200 200"
+            aria-hidden="true">
+            <g class="flower-drawing">
+              <path class="flower-stem" d="M100 108 Q96 145 100 180"/>
+              <path class="flower-leaf" d="M99 150 Q65 128 57 151 Q72 170 99 150Z"/>
+              <path class="flower-leaf" d="M100 164 Q129 140 143 158 Q135 179 100 164Z"/>
+              <g class="flower-petals">
+                <path class="flower-petal petal-1"
+                  d="M100 100 C80 80 76 54 100 39 C124 54 120 80 100 100Z"/>
+                <path class="flower-petal petal-2"
+                  d="M100 100 C78 80 51 83 42 105 C56 127 82 121 100 100Z"/>
+                <path class="flower-petal petal-3"
+                  d="M100 100 C122 80 149 83 158 105 C144 127 118 121 100 100Z"/>
+                <path class="flower-petal petal-4"
+                  d="M100 100 C80 112 72 139 91 154 C113 145 116 119 100 100Z"/>
+                <path class="flower-petal petal-5"
+                  d="M100 100 C120 112 128 139 109 154 C87 145 84 119 100 100Z"/>
+              </g>
+              <circle class="flower-center" cx="100" cy="100" r="9"/>
+            </g>
+          </svg>
+
+          <div class="timer-time" id="timer-display">25:00</div>
+          <div class="timer-status" id="timer-status">READY TO FOCUS</div>
+
+          <div class="timer-timeup" id="timer-timeup" aria-live="polite">
+            TIME UP!
+          </div>
+        </div>
+
+        <div class="timer-presets">
+          <button type="button" data-minutes="5">5分</button>
+          <button type="button" data-minutes="25">25分</button>
+          <button type="button" data-minutes="60">1時間</button>
+        </div>
+
+        <div class="timer-custom">
+          <label for="timer-hours">時間設定</label>
+          <div class="timer-inputs">
+            <div>
+              <input id="timer-hours" type="number"
+                min="0" max="99" value="0" inputmode="numeric">
+              <span>時間</span>
+            </div>
+            <div>
+              <input id="timer-minutes" type="number"
+                min="0" max="59" value="25" inputmode="numeric">
+              <span>分</span>
+            </div>
+            <div>
+              <input id="timer-seconds" type="number"
+                min="0" max="59" value="0" inputmode="numeric">
+              <span>秒</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" id="timer-start" class="timer-start">
+            スタート
+          </button>
+          <button type="button" id="timer-pause" class="timer-secondary">
+            一時停止
+          </button>
+          <button type="button" id="timer-reset" class="timer-secondary">
+            リセット
+          </button>
+        </div>
+      </section>
+
+      <!-- ストップウォッチ -->
+      <section id="stopwatch-view" class="timer-view" hidden>
+        <div class="stopwatch-clock-area">
+          <div class="stopwatch-display" id="stopwatch-display">
+            00:00.0
+          </div>
+          <p id="stopwatch-status">STOPWATCH</p>
+        </div>
+
+        <div class="timer-controls stopwatch-controls">
+          <button type="button" id="stopwatch-start" class="timer-start">
+            スタート
+          </button>
+          <button type="button" id="stopwatch-pause" class="timer-secondary">
+            停止
+          </button>
+          <button type="button" id="stopwatch-reset" class="timer-secondary">
+            リセット
+          </button>
+        </div>
+      </section>
+
+      <p class="timer-drag-note">上のバーをドラッグして移動できます</p>
+    </div>
+
+    <!-- 折りたたみ時のミニ表示 -->
+    <button type="button" id="timer-mini" class="timer-mini"
+      aria-label="タイマーを開く">
+      <span class="timer-mini-flower">✿</span>
+      <span id="timer-mini-display">25:00</span>
+      <span class="timer-mini-open">＋</span>
+    </button>
+  </aside>
+
+  <!-- ToDo編集ダイアログ -->
+  <dialog id="edit-dialog" class="theme-dialog calendar-dialog">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">EDIT TASK</p>
+        <h2>ToDoを編集</h2>
+        <p>内容やカテゴリー、締め切りを変更できます。</p>
+      </div>
+      <button type="button" id="edit-dialog-close"
+        class="icon-button close-button" aria-label="閉じる">×</button>
+    </div>
+
+    <form id="edit-form" class="todo-form">
+      <label for="edit-input">やること</label>
+      <input id="edit-input" type="text" maxlength="100" required>
+
+      <div class="form-fields">
+        <div class="field-group">
+          <label for="edit-category">カテゴリー</label>
+          <select id="edit-category">
+            <option value="勉強">📚 勉強</option>
+            <option value="学校">🏫 学校</option>
+            <option value="プライベート">🌷 プライベート</option>
+            <option value="その他">✧ その他</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="edit-date">締め切り日</label>
+          <input id="edit-date" type="date">
+        </div>
+      </div>
+
+      <button type="submit" class="primary-button">
+        変更を保存する
+      </button>
+    </form>
+  </dialog>
+
+  <!-- カレンダー予定追加ダイアログ -->
+  <dialog id="calendar-dialog" class="theme-dialog calendar-dialog">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">NEW SCHEDULE</p>
+        <h2>予定を追加</h2>
+        <p>選択した日付に予定を登録します。</p>
+      </div>
+      <button type="button" id="calendar-dialog-close"
+        class="icon-button close-button" aria-label="閉じる">×</button>
+    </div>
+
+    <form id="calendar-form" class="todo-form">
+      <label for="calendar-input">予定・ToDo</label>
+      <input id="calendar-input" type="text" maxlength="100"
+        placeholder="例：英語の小テスト" required>
+
+      <div class="form-fields">
+        <div class="field-group">
+          <label for="calendar-category">カテゴリー</label>
+          <select id="calendar-category">
+            <option value="勉強">📚 勉強</option>
+            <option value="学校">🏫 学校</option>
+            <option value="プライベート">🌷 プライベート</option>
+            <option value="その他">✧ その他</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="calendar-date">日付</label>
+          <input id="calendar-date" type="date" required>
+        </div>
+      </div>
+
+      <button type="submit" class="primary-button">
+        予定を追加する
+      </button>
+    </form>
+  </dialog>
+
+  <!-- デザイン設定ダイアログ -->
+  <dialog id="theme-dialog" class="theme-dialog"
+    aria-labelledby="theme-heading">
     <div class="dialog-header">
       <div>
         <p class="eyebrow">PERSONALIZE</p>
         <h2 id="theme-heading">デザイン設定</h2>
         <p>好きなカラーを選んで、自分らしくカスタマイズ。</p>
       </div>
-      <button id="theme-close" class="icon-button close-button" type="button" aria-label="閉じる">×</button>
+      <button id="theme-close" class="icon-button close-button"
+        type="button" aria-label="閉じる">×</button>
     </div>
+
     <div class="theme-options">
-      <button class="theme-option" type="button" data-theme-choice="sky" aria-pressed="false">
+      <button class="theme-option" type="button"
+        data-theme-choice="sky" aria-pressed="false">
         <span class="theme-swatch swatch-sky"><i></i><i></i><i></i></span>
-        <span class="theme-option-copy"><strong>① スカイブルー</strong><small>清潔感・すっきり</small></span>
+        <span class="theme-option-copy">
+          <strong>① スカイブルー</strong><small>清潔感・すっきり</small>
+        </span>
         <span class="theme-check" aria-hidden="true">✓</span>
       </button>
-      <button class="theme-option" type="button" data-theme-choice="lavender" aria-pressed="false">
+
+      <button class="theme-option" type="button"
+        data-theme-choice="lavender" aria-pressed="false">
         <span class="theme-swatch swatch-lavender"><i></i><i></i><i></i></span>
-        <span class="theme-option-copy"><strong>② ラベンダー</strong><small>上品・落ち着き</small></span>
+        <span class="theme-option-copy">
+          <strong>② ラベンダー</strong><small>上品・落ち着き</small>
+        </span>
         <span class="theme-check" aria-hidden="true">✓</span>
       </button>
-      <button class="theme-option" type="button" data-theme-choice="peach" aria-pressed="false">
+
+      <button class="theme-option" type="button"
+        data-theme-choice="peach" aria-pressed="false">
         <span class="theme-swatch swatch-peach"><i></i><i></i><i></i></span>
-        <span class="theme-option-copy"><strong>③ ピーチ</strong><small>温かい・親しみやすい</small></span>
+        <span class="theme-option-copy">
+          <strong>③ ピーチ</strong><small>温かい・親しみやすい</small>
+        </span>
         <span class="theme-check" aria-hidden="true">✓</span>
       </button>
-      <button class="theme-option" type="button" data-theme-choice="sage" aria-pressed="false">
+
+      <button class="theme-option" type="button"
+        data-theme-choice="sage" aria-pressed="false">
         <span class="theme-swatch swatch-sage"><i></i><i></i><i></i></span>
-        <span class="theme-option-copy"><strong>④ セージグリーン</strong><small>自然・穏やか</small></span>
+        <span class="theme-option-copy">
+          <strong>④ セージグリーン</strong><small>自然・穏やか</small>
+        </span>
         <span class="theme-check" aria-hidden="true">✓</span>
       </button>
-      <button class="theme-option" type="button" data-theme-choice="mix" aria-pressed="false">
+
+      <button class="theme-option" type="button"
+        data-theme-choice="mix" aria-pressed="false">
         <span class="theme-swatch swatch-mix"><i></i><i></i><i></i></span>
-        <span class="theme-option-copy"><strong>⑤ ミックスパステル</strong><small>明るい・カラフル</small></span>
+        <span class="theme-option-copy">
+          <strong>⑤ ミックスパステル</strong><small>明るい・カラフル</small>
+        </span>
         <span class="theme-check" aria-hidden="true">✓</span>
       </button>
     </div>
-    <p class="dialog-note">選んだデザインは、このブラウザに保存されます。</p>
+
+    <p class="dialog-note">
+      選んだデザインは、このブラウザに保存されます。
+    </p>
   </dialog>
 </body>
 </html>
+
